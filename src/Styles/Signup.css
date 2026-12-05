@@ -1,0 +1,149 @@
+.signup-page {
+  min-height: calc(100vh - 160px);
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  padding: 50px 20px;
+
+  background: linear-gradient(
+    135deg,
+    #f6edf5,
+    #ece3f8
+  );
+}
+
+.signup-wrapper {
+  width: 100%;
+  max-width: 1000px;
+
+  display: flex;
+
+  background: white;
+
+  border-radius: 25px;
+
+  overflow: hidden;
+
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+}
+
+.signup-left {
+  flex: 1;
+
+  background: linear-gradient(
+    135deg,
+    #1a0033,
+    #7c3aed
+  );
+
+  color: white;
+
+  padding: 60px;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.signup-left h1 {
+  font-size: 2.5rem;
+  margin-bottom: 20px;
+}
+
+.signup-left p {
+  line-height: 1.8;
+  margin-bottom: 30px;
+}
+
+.signup-left ul {
+  list-style: none;
+  padding: 0;
+}
+
+.signup-left li {
+  margin-bottom: 15px;
+  font-size: 18px;
+}
+
+.signup-right {
+  flex: 1;
+
+  padding: 60px;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.signup-right h2 {
+  color: #1a0033;
+  margin-bottom: 25px;
+}
+
+.signup-right form {
+  display: flex;
+  flex-direction: column;
+}
+
+.signup-right input {
+  padding: 14px;
+
+  margin-bottom: 15px;
+
+  border: 1px solid #ddd;
+
+  border-radius: 10px;
+
+  font-size: 16px;
+}
+
+.signup-right input:focus {
+  outline: none;
+
+  border-color: #7c3aed;
+
+  box-shadow: 0 0 5px rgba(124, 58, 237, 0.3);
+}
+
+.signup-right button {
+  background: #7c3aed;
+
+  color: white;
+
+  border: none;
+
+  padding: 14px;
+
+  border-radius: 10px;
+
+  cursor: pointer;
+
+  font-size: 16px;
+}
+
+.signup-right button:hover {
+  background: #6d28d9;
+}
+
+.signup-right p {
+  text-align: center;
+  margin-top: 25px;
+}
+
+.login-btn {
+  width: 100%;
+  margin-top: 10px;
+
+  background: white !important;
+
+  color: #7c3aed !important;
+
+  border: 2px solid #7c3aed !important;
+}
+
+.login-btn:hover {
+  background: #7c3aed !important;
+  color: white !important;
+}

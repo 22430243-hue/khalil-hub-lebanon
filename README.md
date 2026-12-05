@@ -52,3 +52,11 @@ KhalilHub is a web application for discovering and exploring events. Users can b
 ### Contact Page
 
 ![Contact Page](Screenshots/Contact.png)
+
+### Login Page
+
+![Login Page](Screenshots/login.png)
+
+### Signup Page
+
+![Signup Page](Screenshots/signup.png)

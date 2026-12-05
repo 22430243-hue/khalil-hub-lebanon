@@ -7,7 +7,7 @@ function Home() {
       <section className="hero">
         <h1>Discover the Best Events in Lebanon</h1>
         <p>Find and join exciting events across Lebanon — from concerts to workshops and more.</p>
-        <Link to="/events" className="btn">
+        <Link to="/login" className="btn">
             Browse Events →
         </Link>
       </section>
