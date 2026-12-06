@@ -147,11 +147,11 @@ http://localhost:5000
 
 ### Admin Dashboard
 
-![Admin Page 1](Screenshots/Admin 1.png)
+![Admin Page 1](Screenshots/Admin1.png)
 
-![Admin Page 2](Screenshots/Admin 2.png)
+![Admin Page 2](Screenshots/Admin2.png)
 
-![Admin Page 3](Screenshots/Admin 3.png)
+![Admin Page 3](Screenshots/Admin3.png)
 
 ## Future Improvements
 
