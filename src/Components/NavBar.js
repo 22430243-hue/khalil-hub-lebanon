@@ -1,20 +1,34 @@
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { useState } from "react";
 import "../Styles/NavBar.css";
 
 function NavBar({ isLoggedIn, setIsLoggedIn }) {
   const [menuOpen, setMenuOpen] = useState(false);
+  const navigate = useNavigate();
+
+  const userName = localStorage.getItem("userName");
 
   return (
     <nav className="navbar">
-      <Link to="/" className="logo-special">
-        <span className="logo-icon">🎪</span>
 
-        <div className="logo-text">
-          <span className="logo-khalil">Khalil</span>
-          <span className="logo-hub">Hub Lebanon</span>
-        </div>
-      </Link>
+      <div style={{ display: "flex", alignItems: "center", gap: "15px" }}>
+        <Link to="/" className="logo-special">
+          <span className="logo-icon">🎪</span>
+
+          <div className="logo-text">
+            <span className="logo-khalil">Khalil</span>
+            <span className="logo-hub">Hub Lebanon</span>
+          </div>
+        </Link>
+
+        {isLoggedIn && (
+          <span className="user-name-left">
+            {userName === "Ghaydaa Khalil"
+              ? `${userName} • Admin`
+              : userName}
+          </span>
+        )}
+      </div>
 
       <div
         className="menu-icon"
@@ -38,6 +52,12 @@ function NavBar({ isLoggedIn, setIsLoggedIn }) {
           </Link>
         )}
 
+        {isLoggedIn && userName === "Ghaydaa Khalil" && (
+          <Link to="/admin" onClick={() => setMenuOpen(false)}>
+            Admin
+          </Link>
+        )}
+
         <Link to="/contact" onClick={() => setMenuOpen(false)}>
           Contact
         </Link>
@@ -50,8 +70,10 @@ function NavBar({ isLoggedIn, setIsLoggedIn }) {
           <button
             className="logout-btn"
             onClick={() => {
+              localStorage.removeItem("userName");
               setIsLoggedIn(false);
               setMenuOpen(false);
+              navigate("/login");
             }}
           >
             Logout

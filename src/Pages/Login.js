@@ -1,18 +1,45 @@
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { useState } from "react";
-import { useNavigate } from "react-router-dom";
+import axios from "axios";
 import "../Styles/Login.css";
 
 function Login({ setIsLoggedIn }) {
   const navigate = useNavigate();
 
-  const [username, setUsername] = useState("");
+  const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
-    setIsLoggedIn(true);
-    navigate("/events");
+
+    try {
+      const response = await axios.post(
+        "http://localhost:5000/login",
+        {
+          email,
+          password,
+        }
+      );
+
+      if (response.data.success) {
+        const user = response.data.user;
+        localStorage.setItem("token", response.data.token);
+        localStorage.setItem("userName", user.name);
+        localStorage.setItem("userRole", user.role);
+        localStorage.setItem("userId", user.id);
+
+        setIsLoggedIn(true);
+
+        if (user.role === "admin") {
+          navigate("/admin");
+        } else {
+          navigate("/events");
+        }
+      }
+    } catch (error) {
+      alert("Invalid email or password");
+      console.log(error);
+    }
   };
 
   return (
@@ -20,28 +47,31 @@ function Login({ setIsLoggedIn }) {
       <div className="login-wrapper">
 
         <div className="login-left">
-  <h1>Khalil Hub Lebanon</h1>
+          <h1>Khalil Hub Lebanon</h1>
 
-  <p>
-    Discover concerts, workshops, festivals and
-    unforgettable events across Lebanon.
-  </p>
+          <p>
+            Discover concerts, workshops, festivals and
+            unforgettable events across Lebanon.
+          </p>
 
-  <ul className="features-list">
-    <li>🎵 Music Events</li>
-    <li>🎓 Workshops</li>
-    <li>⚽ Sports Activities</li>
-    <li>🎉 Festivals</li>
-  </ul>
-</div>
+          <ul className="features-list">
+            <li>🎵 Music Events</li>
+            <li>🎓 Workshops</li>
+            <li>⚽ Sports Activities</li>
+            <li>🎉 Festivals</li>
+          </ul>
+        </div>
+
         <div className="login-right">
           <h2>Welcome Back</h2>
+
           <form onSubmit={handleSubmit}>
+
             <input
-              type="text"
-              placeholder="Username"
-              value={username}
-              onChange={(e) => setUsername(e.target.value)}
+              type="email"
+              placeholder="Email"
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
               required
             />
 
@@ -52,20 +82,22 @@ function Login({ setIsLoggedIn }) {
               onChange={(e) => setPassword(e.target.value)}
               required
             />
+
             <button type="submit">
               Login
             </button>
+
           </form>
 
-        <p className="signup-text">
+          <p className="signup-text">
             First time here?
-        </p>
+          </p>
 
-        <Link to="/signup">
+          <Link to="/signup">
             <button className="signup-btn">
-                Create Account
+              Create Account
             </button>
-        </Link>
+          </Link>
         </div>
       </div>
     </div>
