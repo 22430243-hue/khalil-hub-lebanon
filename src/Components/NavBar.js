@@ -7,6 +7,9 @@ function NavBar({ isLoggedIn, setIsLoggedIn }) {
   const navigate = useNavigate();
 
   const userName = localStorage.getItem("userName");
+  const userEmail = localStorage.getItem("userEmail");
+  const userRole = localStorage.getItem("userRole");
+  const isAdmin = userRole === "admin" || userEmail === "khalil2007@hub.com";
 
   return (
     <nav className="navbar">
@@ -23,7 +26,7 @@ function NavBar({ isLoggedIn, setIsLoggedIn }) {
 
         {isLoggedIn && (
           <span className="user-name-left">
-            {userName === "Ghaydaa Khalil"
+            {isAdmin
               ? `${userName} • Admin`
               : userName}
           </span>
@@ -46,21 +49,24 @@ function NavBar({ isLoggedIn, setIsLoggedIn }) {
           About
         </Link>
 
-        {isLoggedIn && (
+        {isLoggedIn && !isAdmin && (
           <Link to="/events" onClick={() => setMenuOpen(false)}>
-            Events
+          Events
           </Link>
-        )}
+)}
 
-        {isLoggedIn && userName === "Ghaydaa Khalil" && (
+        {isLoggedIn && isAdmin && (
           <Link to="/admin" onClick={() => setMenuOpen(false)}>
             Admin
           </Link>
         )}
 
-        <Link to="/contact" onClick={() => setMenuOpen(false)}>
-          Contact
-        </Link>
+        {/* Contact بس للـ user العادي اللي عامل login، مش للـ Admin */}
+        {isLoggedIn && !isAdmin && (
+          <Link to="/contact" onClick={() => setMenuOpen(false)}>
+            Contact
+          </Link>
+        )}
 
         {!isLoggedIn ? (
           <Link to="/login" onClick={() => setMenuOpen(false)}>
@@ -71,6 +77,7 @@ function NavBar({ isLoggedIn, setIsLoggedIn }) {
             className="logout-btn"
             onClick={() => {
               localStorage.removeItem("userName");
+              localStorage.removeItem("userEmail");
               setIsLoggedIn(false);
               setMenuOpen(false);
               navigate("/login");

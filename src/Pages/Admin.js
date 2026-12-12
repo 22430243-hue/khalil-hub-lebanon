@@ -158,8 +158,7 @@ function Admin() {
     setTitle(event.title || "");
     setLocation(event.location || "");
 
-    const date = new Date(event.event_date);
-    const formattedDate = date.toISOString().split("T")[0];
+    const formattedDate = event.event_date ? event.event_date.split("T")[0] : "";
 
     setEventDate(formattedDate);
     setEventTime(event.event_time || "");
