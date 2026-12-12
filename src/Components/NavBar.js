@@ -61,7 +61,6 @@ function NavBar({ isLoggedIn, setIsLoggedIn }) {
           </Link>
         )}
 
-        {/* Contact بس للـ user العادي اللي عامل login، مش للـ Admin */}
         {isLoggedIn && !isAdmin && (
           <Link to="/contact" onClick={() => setMenuOpen(false)}>
             Contact

@@ -1,4 +1,3 @@
-
 import { useState, useEffect } from "react";
 import axios from "axios";
 import "../Styles/Admin.css";
@@ -18,7 +17,6 @@ function Admin() {
   const [loadingMessages, setLoadingMessages] = useState(false);
   const [loadingEvents, setLoadingEvents] = useState(false);
 
-  // EDIT EVENT
   const [editingEventId, setEditingEventId] = useState(null);
 
   const getAuthHeaders = () => ({
@@ -27,7 +25,6 @@ function Admin() {
     },
   });
 
-  // Fetch Events
   const fetchEvents = async () => {
     setLoadingEvents(true);
 
@@ -45,7 +42,6 @@ function Admin() {
     }
   };
 
-  // Fetch Messages
   const fetchMessages = async () => {
     setLoadingMessages(true);
 
@@ -69,7 +65,6 @@ function Admin() {
     fetchMessages();
   }, []);
 
-  // Reset Form
   const resetForm = () => {
     setCategory("");
     setTitle("");
@@ -81,7 +76,6 @@ function Admin() {
     setEditingEventId(null);
   };
 
-  // Add or Update Event
   const handleSubmit = async (e) => {
     e.preventDefault();
 
@@ -112,7 +106,7 @@ function Admin() {
 
     try {
       if (editingEventId !== null) {
-        // UPDATE EVENT
+
         await axios.put(
           `http://localhost:5000/events/${editingEventId}`,
           eventData,
@@ -122,7 +116,7 @@ function Admin() {
         alert("Event Updated Successfully! ✨");
 
       } else {
-        // ADD EVENT
+
         await axios.post(
           "http://localhost:5000/add-event",
           eventData,
@@ -150,7 +144,6 @@ function Admin() {
     }
   };
 
-  // Start Editing Event
   const handleEditEvent = (event) => {
     setEditingEventId(event.id);
 
@@ -171,7 +164,6 @@ function Admin() {
     });
   };
 
-  // Delete Event
   const handleDeleteEvent = async (id, eventTitle) => {
     const confirmDelete = window.confirm(
       `Are you sure you want to delete "${eventTitle}"?`
@@ -208,7 +200,6 @@ function Admin() {
     }
   };
 
-  // Delete Message
   const handleDelete = async (id) => {
     if (!window.confirm("Are you sure you want to delete this message?")) {
       return;
@@ -237,7 +228,6 @@ function Admin() {
 
       <h1>Admin Dashboard</h1>
 
-      {/* ADD / EDIT EVENT */}
 
       <h2>
         {editingEventId !== null
@@ -328,7 +318,6 @@ function Admin() {
 
       <hr style={{ margin: "40px 0" }} />
 
-      {/* MANAGE EVENTS */}
 
       <h2>Manage Events 🎪</h2>
 
@@ -395,7 +384,6 @@ function Admin() {
 
       <hr style={{ margin: "40px 0" }} />
 
-      {/* CONTACT MESSAGES */}
 
       <h2>Contact Messages 📩</h2>
 

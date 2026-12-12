@@ -25,7 +25,7 @@ function Login({ setIsLoggedIn }) {
         const user = response.data.user;
         localStorage.setItem("token", response.data.token);
         localStorage.setItem("userName", user.name);
-        localStorage.setItem("userEmail", user.email); // <-- هيدا السطر الجديد
+        localStorage.setItem("userEmail", user.email); 
         localStorage.setItem("userRole", user.role);
         localStorage.setItem("userId", user.id);
 

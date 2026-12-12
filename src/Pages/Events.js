@@ -21,7 +21,7 @@ function Events() {
 
   useEffect(() => {
     fetchEvents();
-    // Load my registrations from DB
+
     if (token) {
       axios.get("http://localhost:5000/my-registrations", { headers })
         .then((res) => setRegistered(res.data))
@@ -68,12 +68,12 @@ function Events() {
       doUnregister(event);
       return;
     }
-    // Free -> register directly
+
     if (event.price && event.price.toLowerCase() === "free") {
       doRegister(event);
       return;
     }
-    // Paid -> show pay popup first
+
     setSelectedEvent(event);
     setShowPayMsg(true);
   };
