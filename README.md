@@ -8,6 +8,10 @@ Users can create accounts, log in, browse available events, and contact the orga
 
 The project uses React.js for the frontend, Node.js and Express.js for the backend, and MySQL for database management.
 
+**Live Demo:** https://22430243-hue.github.io/khalil-hub-lebanon/
+
+**Backend API:** https://khalil-hub-lebanon-production.up.railway.app
+
 ## Features
 
 - Home page introducing KhalilHub.
@@ -50,77 +54,88 @@ The project uses React.js for the frontend, Node.js and Express.js for the backe
 
 The project uses MySQL with the following main tables:
 
-- users: Stores user information, email, hashed passwords, and roles.
-- events: Stores event details such as title, category, location, date, time, price, and available spots.
-- messages: Stores contact messages submitted by users.
-- registrations: Links users to events, to track which user registered for which event.
+- **users:** Stores user information, email, hashed passwords, and roles.
+- **events:** Stores event details such as title, category, location, date, time, price, and available spots.
+- **messages:** Stores contact messages submitted by users.
+- **registrations:** Links users to events, to track which user registered for which event.
 
 ## Setup Instructions
 
 ### 1. Clone the Repository
 
+```bash
 git clone https://github.com/22430243-hue/khalil-hub-lebanon.git
+cd khalil-hub-lebanon
+```
 
-### 2. Navigate to the Project Folder
+### 2. Install and Run the Frontend
 
-Open the frontend and backend folders separately.
-
-### 3. Install Frontend Dependencies
-
+```bash
 cd eventhub
 npm install
-
-### 4. Run the Frontend
-
 npm start
+```
 
-### 5. Install Backend Dependencies
+### 3. Install the Backend Dependencies
 
+Open a new terminal, then run:
+
+```bash
 cd backend
 npm install
+```
 
-### 6. Run the Backend
+### 4. Configure the Environment Variables
 
+Create a `.env` file inside the `backend` folder with your own secret key:
+
+```env
+JWT_SECRET=your_own_secret_key
+```
+
+### 5. Run the Backend
+
+```bash
 node server.js
-https://khalil-hub-lebanon-production.up.railway.app
+```
 
 ## Screenshots
 
 ### Home Page
 
-![Home Page 1](Screenshots/Home1.png)
+![Home Page 1](eventhub/Screenshots/Home1.png)
 
-![Home Page 2](Screenshots/Home2.png)
+![Home Page 2](eventhub/Screenshots/Home2.png)
 
 ### About Page
 
-![About Page](Screenshots/About.png)
+![About Page](eventhub/Screenshots/About.png)
 
 ### Events Page
 
-![Events Page 1](Screenshots/Events1.png)
+![Events Page 1](eventhub/Screenshots/Events1.png)
 
-![Events Page 2](Screenshots/Events2.png)
+![Events Page 2](eventhub/Screenshots/Events2.png)
 
 ### Contact Page
 
-![Contact Page](Screenshots/Contact.png)
+![Contact Page](eventhub/Screenshots/Contact.png)
 
 ### Login Page
 
-![Login Page](Screenshots/login.png)
+![Login Page](eventhub/Screenshots/login.png)
 
 ### Signup Page
 
-![Signup Page](Screenshots/signup.png)
+![Signup Page](eventhub/Screenshots/signup.png)
 
 ### Admin Dashboard
 
-![Admin Page 1](Screenshots/Admin1.png)
+![Admin Page 1](eventhub/Screenshots/Admin1.png)
 
-![Admin Page 2](Screenshots/Admin2.png)
+![Admin Page 2](eventhub/Screenshots/Admin2.png)
 
-![Admin Page 3](Screenshots/Admin3.png)
+![Admin Page 3](eventhub/Screenshots/Admin3.png)
 
 ## Future Improvements
 
@@ -133,6 +148,6 @@ KhalilHub Lebanon provides a simple platform for discovering and managing events
 
 ## Project Information
 
-Course: CSCI426  
-Project: Phase 2  
-Academic Year: Fall 2026-2027
+- **Course:** CSCI426
+- **Project:** Phase 2
+- **Academic Year:** Fall 2026-2027
