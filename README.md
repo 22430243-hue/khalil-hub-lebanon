@@ -59,6 +59,8 @@ The project uses MySQL with the following main tables:
 - **messages:** Stores contact messages submitted by users.
 - **registrations:** Links users to events, to track which user registered for which event.
 
+The database schema is available in `backend/schema.sql`. Run this file in MySQL Workbench before starting the backend to create the database and tables.
+
 ## Setup Instructions
 
 ### 1. Clone the Repository
@@ -68,7 +70,11 @@ git clone https://github.com/22430243-hue/khalil-hub-lebanon.git
 cd khalil-hub-lebanon
 ```
 
-### 2. Install and Run the Frontend
+### 2. Set Up the Database
+
+Open `backend/schema.sql` in MySQL Workbench and run it. This creates the `khalilhub` database and all the required tables.
+
+### 3. Install and Run the Frontend
 
 ```bash
 cd eventhub
@@ -76,7 +82,7 @@ npm install
 npm start
 ```
 
-### 3. Install the Backend Dependencies
+### 4. Install the Backend Dependencies
 
 Open a new terminal, then run:
 
@@ -85,15 +91,20 @@ cd backend
 npm install
 ```
 
-### 4. Configure the Environment Variables
+### 5. Configure the Environment Variables
 
-Create a `.env` file inside the `backend` folder with your own secret key:
+Create a `.env` file inside the `backend` folder:
 
 ```env
+DB_HOST=localhost
+DB_USER=root
+DB_PASSWORD=your_mysql_password
+DB_NAME=khalilhub
+DB_PORT=3306
 JWT_SECRET=your_own_secret_key
 ```
 
-### 5. Run the Backend
+### 6. Run the Backend
 
 ```bash
 node server.js
