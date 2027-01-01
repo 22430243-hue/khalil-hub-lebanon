@@ -1,4 +1,4 @@
-import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
+import { HashRouter, Routes, Route, Navigate } from "react-router-dom";
 import { useState } from "react";
 import Navbar from "./Components/NavBar";
 import Footer from "./Components/footer";
@@ -26,7 +26,7 @@ function App() {
     localStorage.getItem("userRole") === "admin";
 
   return (
-    <BrowserRouter>
+    <HashRouter>
       <Navbar
         isLoggedIn={isLoggedIn}
         setIsLoggedIn={setIsLoggedIn}
@@ -68,7 +68,7 @@ function App() {
       </Routes>
 
       <Footer />
-    </BrowserRouter>
+    </HashRouter>
   );
 }
 
