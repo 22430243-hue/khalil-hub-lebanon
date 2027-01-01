@@ -14,7 +14,7 @@ function Events() {
   const headers = token ? { Authorization: `Bearer ${token}` } : {};
 
   const fetchEvents = () => {
-    axios.get("http://localhost:5000/events")
+    axios.get("https://khalil-hub-lebanon-production.up.railway.app/events")
       .then((res) => setAllEvents(res.data))
       .catch((err) => console.log(err));
   };
@@ -23,7 +23,7 @@ function Events() {
     fetchEvents();
 
     if (token) {
-      axios.get("http://localhost:5000/my-registrations", { headers })
+      axios.get("https://khalil-hub-lebanon-production.up.railway.app/my-registrations", { headers })
         .then((res) => setRegistered(res.data))
         .catch(() => {});
     }
@@ -43,7 +43,7 @@ function Events() {
       return;
     }
     try {
-      await axios.post(`http://localhost:5000/events/${event.id}/register`, {}, { headers });
+      await axios.post(`https://khalil-hub-lebanon-production.up.railway.app/events/${event.id}/register`, {}, { headers });
       setRegistered([...registered, event.id]);
       setShowPayMsg(false);
       fetchEvents(); // refresh spots
@@ -55,7 +55,7 @@ function Events() {
 
   const doUnregister = async (event) => {
     try {
-      await axios.delete(`http://localhost:5000/events/${event.id}/register`, { headers });
+      await axios.delete(`https://khalil-hub-lebanon-production.up.railway.app/events/${event.id}/register`, { headers });
       setRegistered(registered.filter((r) => r !== event.id));
       fetchEvents();
     } catch (err) {

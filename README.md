@@ -82,7 +82,7 @@ npm install
 ### 6. Run the Backend
 
 node server.js
-http://localhost:5000
+https://khalil-hub-lebanon-production.up.railway.app
 
 ## Screenshots
 

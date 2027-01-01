@@ -26,7 +26,7 @@ function Signup() {
 
     try {
       const response = await axios.post(
-        "http://localhost:5000/signup",
+        "https://khalil-hub-lebanon-production.up.railway.app/signup",
         {
           name: name.trim(),
           email: email.trim(),

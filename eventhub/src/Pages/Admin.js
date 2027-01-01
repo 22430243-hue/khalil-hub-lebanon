@@ -30,7 +30,7 @@ function Admin() {
 
     try {
       const response = await axios.get(
-        "http://localhost:5000/events"
+        "https://khalil-hub-lebanon-production.up.railway.app/events"
       );
 
       setEvents(response.data);
@@ -47,7 +47,7 @@ function Admin() {
 
     try {
       const response = await axios.get(
-        "http://localhost:5000/messages",
+        "https://khalil-hub-lebanon-production.up.railway.app/messages",
         getAuthHeaders()
       );
 
@@ -108,7 +108,7 @@ function Admin() {
       if (editingEventId !== null) {
 
         await axios.put(
-          `http://localhost:5000/events/${editingEventId}`,
+          `https://khalil-hub-lebanon-production.up.railway.app/events/${editingEventId}`,
           eventData,
           getAuthHeaders()
         );
@@ -118,7 +118,7 @@ function Admin() {
       } else {
 
         await axios.post(
-          "http://localhost:5000/add-event",
+          "https://khalil-hub-lebanon-production.up.railway.app/add-event",
           eventData,
           getAuthHeaders()
         );
@@ -173,7 +173,7 @@ function Admin() {
 
     try {
       await axios.delete(
-        `http://localhost:5000/events/${id}`,
+        `https://khalil-hub-lebanon-production.up.railway.app/events/${id}`,
         getAuthHeaders()
       );
 
@@ -207,7 +207,7 @@ function Admin() {
 
     try {
       await axios.delete(
-        `http://localhost:5000/messages/${id}`,
+        `https://khalil-hub-lebanon-production.up.railway.app/messages/${id}`,
         getAuthHeaders()
       );
 

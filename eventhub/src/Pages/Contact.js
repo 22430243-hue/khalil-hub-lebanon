@@ -27,7 +27,7 @@ function Contact() {
     setLoading(true)
 
     try {
-      await axios.post('http://localhost:5000/contact', {
+      await axios.post('https://khalil-hub-lebanon-production.up.railway.app/contact', {
         name,
         email,
         message
